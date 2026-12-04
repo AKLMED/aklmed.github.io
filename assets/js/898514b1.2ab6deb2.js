@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkmy_website=self.webpackChunkmy_website||[]).push([["19528"],{19187(e){e.exports=JSON.parse('{"tags":[{"label":"triggers","permalink":"/docs/tags/triggers","count":1}]}')}}]);

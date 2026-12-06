@@ -7,6 +7,17 @@
 /* You can override the default Infima variables here. */
 
 /* --- 浅色模式全局变量 --- */
+
+/* 声明本地字体 */
+@font-face {
+  font-family: 'zhcn12px';
+  src: url('../../static/fonts/zhcn12px.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 全局应用 */
 :root {
   --ifm-color-primary: #188991;
   --ifm-color-primary-dark: #167b83;
@@ -16,6 +27,7 @@
   --ifm-color-primary-lighter: #1c9ea7;
   --ifm-color-primary-lightest: #1fb2bc;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-font-family-base: 'zhcn12px', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
 /* --- 深色模式全局变量 --- */

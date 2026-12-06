@@ -58,7 +58,7 @@ function GlobalWelcomeModal() {
 export default function Root({children}) {
   return (
     <>
-      <GlobalWelcomeModal />
+      {/* <GlobalWelcomeModal /> */}
       {children}
     </>
   );

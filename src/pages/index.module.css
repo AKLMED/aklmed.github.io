@@ -1,6 +1,6 @@
 /* src/pages/index.module.css */
 
-/* --- 1. 定义主页专有变量 (依赖全局主题色) --- */
+/* --- 1. 变量定义 --- */
 :root {
   --hero-bg: #f8f9fa;
   --hero-grid: rgba(0, 0, 0, 0.04);
@@ -17,18 +17,20 @@
   --btn-secondary-text: #4a5568;
   --btn-secondary-hover-bg: #f1f3f5;
 
-  /* 【新增】浅色模式的渐变背景 - 非常淡 */
   --hero-gradient: radial-gradient(
-    ellipse at 0% 100%,  /* 左下角起点 */
-    rgba(144, 238, 174, 0.466) 0%,   /* 绿色，极淡 */
-    rgba(144, 238, 144, 0.02) 30%,  /* 绿色逐渐消失 */
-    transparent 50%,                 /* 中间完全透明 */
-    rgba(127, 169, 246, 0.02) 70%,  /* 蓝色开始出现 */
-    rgba(114, 182, 245, 0.2) 110%  /* 右上角蓝色，极淡 */
+    ellipse at 0% 100%,
+    rgba(144, 238, 174, 0.466) 0%,
+    rgba(144, 238, 144, 0.02) 30%,
+    transparent 50%,
+    rgba(127, 169, 246, 0.02) 70%,
+    rgba(114, 182, 245, 0.2) 110%
   );
+
+  --card-bg: rgba(255, 255, 255, 0.6);
+  --card-border: rgba(0, 0, 0, 0.05);
+  --card-tab-active: var(--ifm-color-primary);
 }
 
-/* --- 2. 深色模式覆盖变量 --- */
 html[data-theme='dark'] {
   --hero-bg: #0b1e33;
   --hero-grid: rgba(255, 255, 255, 0.05);
@@ -45,20 +47,20 @@ html[data-theme='dark'] {
   --btn-secondary-text: #ffffff;
   --btn-secondary-hover-bg: rgba(255, 255, 255, 0.1);
 
-  /* 【新增】深色模式下移除渐变，保持纯色背景 */
   --hero-gradient: none;
+
+  --card-bg: rgba(0, 0, 0, 0.4);
+  --card-border: rgba(255, 255, 255, 0.1);
 }
 
-/* --- 3. 应用变量到实际元素 --- */
+/* --- 2. 容器与布局 --- */
 .heroContainer {
   background-color: var(--hero-bg);
-  /* 【修改】添加渐变背景，放在网格线之前（下层） */
   background-image: 
-    var(--hero-gradient),                     /* 渐变背景（最下层） */
+    var(--hero-gradient),
     linear-gradient(var(--hero-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
-  background-size: 100% 100%, 40px 40px, 40px 40px; /* 渐变铺满，网格重复 */
-  background-blend-mode: normal, normal, normal;
+  background-size: 100% 100%, 40px 40px, 40px 40px;
   color: var(--hero-text-main);
   padding: 5rem 0;
   width: 100%;
@@ -68,65 +70,102 @@ html[data-theme='dark'] {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* 正文小字：服务器IP */
+.heroLayout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.heroLeft {
+  flex: 1;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.heroRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  min-height: 400px;
+}
+
+/* --- 3. 文字与按钮 --- */
 .domainText {
   font-family: 'Courier New', monospace;
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--hero-domain);
-  margin-bottom: -7.1rem;
+  margin-bottom: 0.5rem;
 }
 
 .mainTitle {
-  font-size: 4.5rem;
-  font-weight: 700;
+  font-size: 5rem;
+  font-weight: 800;
   line-height: 1.1;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   color: var(--hero-text-main);
+  letter-spacing: 0.05em;
 }
 
 .subText {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   line-height: 1.6;
   color: var(--hero-text-sub);
-  max-width: 650px;
-  margin-bottom: -7rem;
+  margin-bottom: 2.5rem;
+  max-width: 100%;
 }
 
 .buttonGroup {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 1rem;
-  margin-bottom: 4rem;
+  margin-bottom: 2.5rem;
+  width: 100%;
 }
 
-/* 主按钮 */
 .btnPrimary {
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   font-weight: 700;
-  padding: 0.8rem 1.8rem;
-  border-radius: 6px;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
   text-decoration: none;
   transition: all 0.2s ease;
   border: none;
+  font-size: 1rem;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .btnPrimary:hover {
   background-color: var(--btn-primary-hover);
   color: var(--btn-primary-text);
   text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-/* 次级按钮 */
 .btnSecondary {
   background-color: transparent;
   color: var(--btn-secondary-text);
   border: 1px solid var(--btn-secondary-border);
-  padding: 0.8rem 1.8rem;
-  border-radius: 6px;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
   text-decoration: none;
   transition: all 0.2s ease;
+  font-size: 1rem;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .btnSecondary:hover {
   border-color: var(--btn-secondary-text);
@@ -135,13 +174,14 @@ html[data-theme='dark'] {
   text-decoration: none;
 }
 
-/* 底部数据 */
+/* --- 4. 数据统计 --- */
 .statsContainer {
   border-top: 2px solid var(--hero-border);
-  padding-top: 2rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 2rem;
+  padding-top: 1.5rem;
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  width: 100%;
 }
 
 .statItem {
@@ -150,7 +190,6 @@ html[data-theme='dark'] {
 }
 
 .statNum {
-  /*font-family: 'Courier New', monospace; */
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -166,148 +205,227 @@ html[data-theme='dark'] {
   font-weight: 600;
 }
 
-/* 移动端适配 */
-@media screen and (max-width: 768px) {
-  .mainTitle {
-    font-size: 2.8rem;
-  }
-  .buttonGroup {
-    flex-direction: column;
-  }
-  .btnPrimary, .btnSecondary {
-    width: 100%;
-    text-align: center;
-  }
-}
-
-/* --- 在文件末尾添加新的样式 --- */
-
-/* Logo 和标题的容器 - 使用 flex 布局 */
-.heroHeader {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-/* 左侧标题文字区域 */
-.heroTitleGroup {
-  flex: 1;
-}
-
-/* Logo 图片样式 */
-/* 如果你确实想要大 Logo，但不要影响布局 */
+/* --- 5. 右侧 Logo --- */
 .heroLogo {
-  flex-shrink: 0;
-  width: 500px;
-  height: 300px;
+  width: 40%;
+  max-width: 350px;
+  height: auto;
   object-fit: contain;
-  margin-left: -0.5rem;
 }
 
-/* 移动端适配 */
-@media screen and (max-width: 768px) {
-
-.heroContainer {
-  background-color: var(--hero-bg);
-  /* 【修改】添加渐变背景，放在网格线之前（下层） */
-  background-image: 
-    var(--hero-gradient),                     /* 渐变背景（最下层） */
-    linear-gradient(var(--hero-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
-  background-size: 100% 100%, 30px 30px, 30px 30px; /* 渐变铺满，网格重复 */
-  background-blend-mode: normal, normal, normal;
-  color: var(--hero-text-main);
-  padding: 5rem 0;
+/* --- 6. 资讯卡片样式（固定高度两行） --- */
+.newsCard {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.2rem;
   width: 100%;
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-
-/* 正文小字：服务器IP */
-.domainText {
-  font-family: 'Courier New', monospace;
-  font-size: 1.5rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--hero-domain);
-  margin-bottom: 1rem;
-}
-
-.mainTitle {
-  font-size: 4rem;
-  font-weight: 700;
-  line-height: 1.1;
+  max-width: 500px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
   margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.newsTabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 0.5rem;
+  position: relative;
+}
+
+.newsTab {
+  background: none;
+  border: none;
+  font-size: 1.15rem; /* 原来 1rem，调大一点 */
+  font-weight: 600;
+  color: var(--hero-text-sub);
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.newsTab:hover {
   color: var(--hero-text-main);
 }
 
-.subText {
-  font-size: 1.25rem;
-  line-height: 1.6;
-  color: var(--hero-text-sub);
-  max-width: 650px;
+.newsTabActive {
+  color: var(--card-tab-active);
+}
+
+.newsTabUnderline {
+  position: absolute;
+  bottom: -0.6rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--card-tab-active);
+  border-radius: 2px;
+}
+
+/* 【核心】固定高度，保证两行空间 */
+.newsListWrapper {
+  position: relative;
+  height: 70px; /* 可根据字体大小微调，容纳两行 + gap */
+  overflow: hidden;
+}
+
+.newsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  /* 列表本身不限高，由 wrapper 裁切 */
+}
+
+.newsItem {
+  font-size: 0.95rem;
+  /* 移除原来的 flex 布局，交给 .newsLink */
+}
+
+
+.newsLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.newsLink:hover {
+  color: var(--card-tab-active);
+  text-decoration: none;
+}
+.newsItem:hover {
+  color: var(--card-tab-active);
+}
+
+.newsTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 85%;
+}
+
+.newsDate {
+  color: var(--hero-stat-label);
+  font-family: 'Courier New', monospace;
+}
+
+
+/* 空状态水印 */
+.emptyState {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--hero-text-main);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+/* --- 启动屏 --- */
+.launchScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--hero-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  text-align: center;
+}
+
+.launchTitle {
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--hero-text-main);
+  letter-spacing: 0.1em;
   margin-bottom: 1rem;
 }
 
-.buttonGroup {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 4rem;
+.launchSubtitle {
+  font-size: 1.5rem;
+  color: var(--hero-text-sub);
+  letter-spacing: 0.2em;
+  font-weight: 500;
 }
 
-  /* 1. 标题和 Logo 改为纵向排列，且居中 */
-  .heroHeader {
+@media screen and (max-width: 768px) {
+  .launchTitle {
+    font-size: 3.5rem;
+  }
+  .launchSubtitle {
+    font-size: 1rem;
+  }
+}
+/* --- 7. 移动端适配 --- */
+@media screen and (max-width: 996px) {
+  .heroContainer {
+    padding: 2rem 0;
+  }
+
+  .heroLayout {
     flex-direction: column;
-    text-align: center;  /* 让文字居中 */
-    gap: 1rem;
-  }
-  
-  /* 2. Logo 在标题上方 */
-  .heroLogo {
-    width: 140px;
-    height: 140px;
-    margin-left: 0;
-    order: -1;  /* Logo 显示在标题上方 */
-  }
-  
-  /* 3. 标题组也居中 */
-  .heroTitleGroup {
     text-align: center;
-  }
-  
-  .heroTitleGroup .mainTitle {
-    text-align: center;
-  }
-  
-  .heroTitleGroup .subText {
-    text-align: center;
-  }
-  
-  /* 4. 域名 */
-  .heroDomainWrapper {
-    display: flex;
-    justify-content: center;
+    gap: 2rem;
   }
 
-/* ip文字大小
-  .heroDomainWrapper .domainText {
-    text-align: center;
-    font-size: 1.2rem; 
-  } */
+  .heroLeft {
+    align-items: center;
+    max-width: 100%;
+  }
 
-  /* 5. 按钮组居中 */
+  .newsCard {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .mainTitle {
+    font-size: 3.5rem;
+  }
+
+  .subText {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
   .buttonGroup {
     flex-direction: column;
-    align-items: center;  /* 按钮居中 */
+    flex-wrap: wrap;
   }
-  
+
   .btnPrimary, .btnSecondary {
     width: 100%;
-    text-align: center;
+  }
+
+  .statsContainer {
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .heroRight {
+    order: -1;
+    min-height: auto;
+    margin-bottom: 1rem;
+  }
+
+  .heroLogo {
+    max-width: 200px;
   }
 }

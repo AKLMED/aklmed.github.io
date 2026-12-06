@@ -1,0 +1,8 @@
+{
+  "tabs": ["活动", "公告", "更新"],
+  "dataMapping": {
+    "活动": null,
+    "公告": null,
+    "更新": "updates"
+  }
+}

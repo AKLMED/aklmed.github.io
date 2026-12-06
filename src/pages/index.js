@@ -4,27 +4,25 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import { motion, AnimatePresence } from 'framer-motion';
+import newsData from '@site/src/data/news.json';
+import tabsConfig from '@site/src/data/tabs.json';
 import styles from './index.module.css';
 
-// 2. 封装一个获取数据的子组件
+// --- 服务器状态组件 ---
 function ServerStats() {
-  // 定义状态
   const [stats, setStats] = useState({
-    online: false,    // 是否在线
-    players: '加载中...',       // 在线人数
-    version: '加载中...', // 版本号
+    online: false,
+    players: '加载中...',
+    version: '加载中...',
   });
 
-  // 你的服务器信息
-  const SERVER_IP = 'mc.geyino.top'; 
-  const SERVER_PORT = 25565;        
+  const SERVER_IP = 'mc.geyino.top';
 
-  // 3. 编写数据获取与自动更新逻辑 (每隔 15 秒刷新一次)
   useEffect(() => {
     const fetchServerStatus = async () => {
       try {
-        // 调用免费 API (使用 /2 节点通常支持跨域)
-        const response = await fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`);  //:${SERVER_PORT} ${SERVER_IP}
+        const response = await fetch(`https://api.mcsrvstat.us/3/${SERVER_IP}`);
         const data = await response.json();
 
         if (data.online) {
@@ -52,105 +50,140 @@ function ServerStats() {
     return () => clearInterval(interval);
   }, []);
 
-  // 【修改点1】删除了原来计算 uptime 的 useEffect
-
   return (
     <div className={styles.statsContainer}>
-      {/* 【修改点2】这里直接显示硬编码的服务器IP */}
       <div className={styles.statItem}>
         <span className={styles.statNum}>mc.geyino.top</span>
         <span className={styles.statLabel}>SERVER IP</span>
       </div>
-
       <div className={styles.statItem}>
-        <span className={styles.statNum}>
-          {stats.players}
-        </span>
+        <span className={styles.statNum}>{stats.players}</span>
         <span className={styles.statLabel}>ONLINE</span>
       </div>
-      
       <div className={styles.statItem}>
-        {/* {stats.version} */}
-        <span className={styles.statNum}>1.21.11</span> 
+        <span className={styles.statNum}>1.21.11</span>
         <span className={styles.statLabel}>SERVER VERSION</span>
       </div>
     </div>
   );
 }
 
+// --- 资讯卡片组件 ---
+function NewsCard() {
+  const [activeTab, setActiveTab] = useState(tabsConfig.tabs[0]);
+  const hasContent = newsData[activeTab] && newsData[activeTab].length > 0;
 
-// 5. 在你的主页面中使用这个组件
-
-// 5. 在你的主页面中使用这个组件
-/*
-function HomepageHeader() {
   return (
-    <header className={styles.heroContainer}>
-      <div className="container">
-        <div className={styles.domainText}>MC.GEYINO.TOP</div>
-        <Heading as="h1" className={styles.mainTitle}>
-          苍岚屿
-        </Heading>
-        <p className={styles.subText}>
-          原版空岛生存改良 | 和谐社区 | 长期测试
-        </p>
-
-        <div className={styles.buttonGroup}>
-          <Link className={styles.btnPrimary} to="/docs/start">
-            立即开始吧 &rarr;
-          </Link>
-          <Link className={styles.btnSecondary} to="/docs/category/常见问题">
-            常见问题
-          </Link>
-          <Link className={styles.btnSecondary} to="/docs/category/玩法百科">
-            玩法教程
-          </Link>
-          <Link 
-            className={styles.btnSecondary} 
-            href="https://qm.qq.com/q/aeK6Z8yoLu"
+    <div className={styles.newsCard}>
+      <div className={styles.newsTabs}>
+        {tabsConfig.tabs.map((tab) => (
+          <button
+            key={tab}
+            className={clsx(styles.newsTab, activeTab === tab && styles.newsTabActive)}
+            onClick={() => setActiveTab(tab)}
           >
-            客户端下载
-          </Link>
-        </div>
-
-        <ServerStats /> 
-        
+            {tab}
+            {activeTab === tab && (
+              <motion.div
+                layoutId="newsTabUnderline"
+                className={styles.newsTabUnderline}
+                transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+              />
+            )}
+          </button>
+        ))}
       </div>
-    </header>
+
+      <div className={styles.newsListWrapper}>
+        <AnimatePresence mode="wait">
+          {hasContent ? (
+            <motion.ul
+              key={activeTab}
+              className={styles.newsList}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25, ease: 'easeInOut' }}
+            >
+              {newsData[activeTab].map((item, index) => (
+                <li key={index} className={styles.newsItem}>
+                  <Link to={item.link || '/docs/updates'} className={styles.newsLink}>
+                    <span className={styles.newsTitle}>{item.title}</span>
+                    <span className={styles.newsDate}>{item.date}</span>
+                  </Link>
+                </li>
+              ))}
+            </motion.ul>
+          ) : (
+            <motion.div
+              key={`empty-${activeTab}`}
+              className={styles.emptyState}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.15 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: 'easeInOut' }}
+            >
+              空空如也
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
   );
 }
-*/
+
+// --- 启动屏组件 ---
+function LaunchScreen({ onFinish }) {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onFinish();
+    }, 2000); // 2.0 秒后自动消失
+    return () => clearTimeout(timer);
+  }, [onFinish]);
+
+  return (
+    <motion.div
+      className={styles.launchScreen}
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.8, ease: 'easeInOut' }}
+    >
+      <motion.h1
+        className={styles.launchTitle}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.3 }}
+      >
+        苍岚屿
+      </motion.h1>
+      <motion.p
+        className={styles.launchSubtitle}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.8 }}
+      >
+        灵境空岛生存 ， 一键启程
+      </motion.p>
+    </motion.div>
+  );
+}
+
+// --- 主页面内容 ---
 function HomepageHeader() {
   return (
     <header className={styles.heroContainer}>
-      <div className="container">
-        {/* 顶部域名保持不变 */}
-        <div className={styles.heroDomainWrapper}>
+      <div className={clsx('container', styles.heroLayout)}>
+        <div className={styles.heroLeft}>
           <div className={styles.domainText}>mc.geyino.top</div>
-        </div>
-        
-        {/* 【修改】使用 flex 容器包裹标题和 Logo */}
-        <div className={styles.heroHeader}>
-          {/* 左侧：标题和副标题 */}
-          <div className={styles.heroTitleGroup}>
-            <Heading as="h1" className={styles.mainTitle}>
-              苍岚屿
-            </Heading>
-            <p className={styles.subText}>
-              原版空岛生存改良 | 和谐社区 | 长期测试
-            </p>
-          </div>
-          
-          {/* 右侧：Logo */}
-          <img 
-            src="/img/logo.png"  // 替换为你的 Logo 路径
-            alt="苍岚屿 Logo"
-            className={styles.heroLogo}
-          />
-        </div>
 
-        {/* 按钮组和 Stats 保持不变 */}
-        <div className={styles.heroContent}>
+          <Heading as="h1" className={styles.mainTitle}>
+            苍岚屿
+          </Heading>
+
+          <p className={styles.subText}>
+            原版空岛生存改良 | 和谐社区 | 长期测试
+          </p>
+
           <div className={styles.buttonGroup}>
             <Link className={styles.btnPrimary} to="/docs/start">
               立即开始吧 &rarr;
@@ -161,26 +194,31 @@ function HomepageHeader() {
             <Link className={styles.btnSecondary} to="/docs/category/玩法百科">
               玩法教程
             </Link>
-            <Link 
-              className={styles.btnSecondary} 
-              href="https://qm.qq.com/q/aeK6Z8yoLu"
-            >
-              客户端下载
-            </Link>
           </div>
 
+          <NewsCard />
           <ServerStats />
+        </div>
+
+        <div className={styles.heroRight}>
+          <img src="/img/logo.png" alt="苍岚屿 Logo" className={styles.heroLogo} />
         </div>
       </div>
     </header>
   );
 }
+
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
+  const { siteConfig } = useDocusaurusContext();
+  const [showLaunch, setShowLaunch] = useState(true);
+
   return (
     <Layout title={`${siteConfig.title}`} description="Server Home">
+      <AnimatePresence>
+        {showLaunch && <LaunchScreen onFinish={() => setShowLaunch(false)} />}
+      </AnimatePresence>
       <HomepageHeader />
-      <main>{/* <HomepageFeatures /> */}</main>
+      <main></main>
     </Layout>
   );
 }

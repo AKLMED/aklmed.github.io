@@ -4,11 +4,10 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
+/* ==========================================
+   1. 字体声明与全局变量
+   ========================================== */
 
-/* --- 浅色模式全局变量 --- */
-
-/* 声明本地字体 */
 @font-face {
   font-family: 'zhcn12px';
   src: url('../../static/fonts/zhcn12px.ttf') format('truetype');
@@ -17,7 +16,6 @@
   font-display: swap;
 }
 
-/* 全局应用 */
 :root {
   --ifm-color-primary: #188991;
   --ifm-color-primary-dark: #167b83;
@@ -30,8 +28,10 @@
   --ifm-font-family-base: 'zhcn12px', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
-/* --- 深色模式全局变量 --- */
-/* 使用稍微亮一点的蓝绿色，配合深色背景网格 */
+body, button, input, textarea, select {
+  font-family: var(--ifm-font-family-base);
+}
+
 [data-theme='dark'] {
   --ifm-color-primary: #39adb5;
   --ifm-color-primary-dark: #339ba3;
@@ -43,12 +43,42 @@
   --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
 }
 
-/* 导航栏 Logo 调整 */
+/* ==========================================
+   2. 基础调整
+   ========================================== */
+
 .navbar__logo img {
-  height: 40px; /* 建议 40px，太大可能和右边的文字不对齐 */
+  height: 40px; 
 }
 
-/* 如果你想给页面添加淡入淡出动画 */
-.navbar, .main-wrapper {
+.main-wrapper {
+  padding-top: 80px !important; /* 数值必须和导航栏的 height 保持一致 */
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ==========================================
+   调整导航栏高度、垂直居中与滚动隐藏动画
+   ========================================== */
+.navbar {
+  height: 80px !important; 
+  display: flex !important;
+  align-items: center !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  
+  /* 【新增】平滑的上下移动过渡动画 */
+  transition: transform 0.3s ease-in-out, background-color 0.3s ease !important;
+  
+  /* 导航栏默认固定在顶部 */
+  position: fixed !important;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* 【新增】当添加了 .nav-hidden 类时，向上平移 100% 隐藏 */
+.navbar.nav-hidden {
+  transform: translateY(-100%) !important;
 }

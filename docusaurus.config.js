@@ -40,7 +40,10 @@ const config = {
     locales: ['zh-Hans'],
   },
 
-  
+  // clientModules: [
+  //   './src/clientModules/scrollNavbar.js',
+  // ],
+
   presets: [
     [
       'classic',

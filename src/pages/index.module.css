@@ -56,18 +56,36 @@ html[data-theme='dark'] {
 /* --- 2. 容器与布局 --- */
 .heroContainer {
   background-color: var(--hero-bg);
+  
+  /* 恢复方格背景 */
   background-image: 
     var(--hero-gradient),
     linear-gradient(var(--hero-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
   background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-blend-mode: normal, normal, normal;
+  
+  /* 恢复网格移动动画 */
+  animation: gridMove 5s linear infinite;
+
   color: var(--hero-text-main);
-  padding: 5rem 0;
-  width: 100%;
-  min-height: 80vh;
+  
+  /* 把上方的 padding 改大，盖住导航栏，让网格顶部不被切断 */
+  padding: 6rem 0 8rem 0; 
+  min-height: calc(100vh - 60px); 
   display: flex;
   align-items: center;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 确保动画关键帧还在 */
+@keyframes gridMove {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 40px 40px, 40px 40px;
+  }
 }
 
 .heroLayout {
@@ -82,8 +100,9 @@ html[data-theme='dark'] {
   max-width: 650px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: center; /* 确保内容在容器内垂直居中 */
   align-items: flex-start;
+  padding-top: 2rem; /* 【新增】给整个左侧内容加一点顶部的缓冲空间 */
 }
 
 .heroRight {
@@ -91,6 +110,7 @@ html[data-theme='dark'] {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center; /* 【新增】确保 Logo 垂直居中 */
   position: relative;
   min-height: 400px;
 }
@@ -106,20 +126,38 @@ html[data-theme='dark'] {
 }
 
 .mainTitle {
-  font-size: 5rem;
-  font-weight: 800;
+  font-size: 5.5rem;
+  font-weight: 900;
   line-height: 1.1;
-  margin-bottom: 1rem;
-  color: var(--hero-text-main);
+  margin-bottom: 1.5rem;
   letter-spacing: 0.05em;
+  
+  /* 【核心1】深蓝绿色 + 透明度 (0.85 约为 85% 不透明度) */
+  color: rgba(13, 71, 77, 0.85); 
+  
+  /* 【核心2】描边颜色也要保持一致，以保证加粗效果 */
+  -webkit-text-stroke: 1.5px rgba(13, 71, 77, 0.85); 
+  
+  /* 【核心3】阴影颜色也要调成同色系，避免出现黑灰色脏边 */
+  text-shadow: 
+    0 4px 0 rgba(8, 49, 52, 0.3), 
+    0 8px 16px rgba(22, 123, 131, 0.2); 
 }
 
+
 .subText {
-  font-size: 1.3rem;
+  font-size: 2.3rem;
   line-height: 1.6;
   color: var(--hero-text-sub);
   margin-bottom: 2.5rem;
   max-width: 100%;
+  min-height: calc(1.3rem * 1.6 * 2);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  
+  /* 【新增】文字阴影 */
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
 .buttonGroup {
@@ -176,12 +214,20 @@ html[data-theme='dark'] {
 
 /* --- 4. 数据统计 --- */
 .statsContainer {
-  border-top: 2px solid var(--hero-border);
-  padding-top: 1.5rem;
+  /* 【修改】把原本生硬的分割线改为渐变消失的线 */
+  border-top: none;
+  background-image: linear-gradient(90deg, var(--hero-border) 0%, transparent 100%);
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  background-position: top left;
+  
+  padding-top: 1.8rem; /* 稍微增加上方留白 */
+  margin-top: 0.5rem;
   display: flex;
-  gap: 3rem;
+  gap: 4rem; /* 【修改】把间距从 3rem 拉大到 4rem，让数据散开一点 */
   flex-wrap: wrap;
   width: 100%;
+  max-width: 460px; /* 和上方卡片宽度保持一致 */
 }
 
 .statItem {
@@ -200,8 +246,9 @@ html[data-theme='dark'] {
 .statLabel {
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em; /* 字母间距稍微拉开 */
   color: var(--hero-stat-label);
+  opacity: 0.7; /* 【新增】降低透明度，弱化副标签 */
   font-weight: 600;
 }
 
@@ -213,15 +260,16 @@ html[data-theme='dark'] {
   object-fit: contain;
 }
 
-/* --- 6. 资讯卡片样式（固定高度两行） --- */
+
+/* --- 6. 资讯卡片样式 --- */
 .newsCard {
   background: var(--card-bg);
   backdrop-filter: blur(10px);
   border: 1px solid var(--card-border);
   border-radius: 12px;
-  padding: 1.2rem;
+  padding: 1.2rem 1.5rem; /* 稍微增加左右内边距，显得更舒展 */
   width: 100%;
-  max-width: 500px;
+  max-width: 460px; /* 【修改】从 500px 缩小到 460px，与上方按钮右边缘对齐 */
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
   margin-bottom: 1.5rem;
   overflow: hidden;
@@ -266,13 +314,15 @@ html[data-theme='dark'] {
   border-radius: 2px;
 }
 
-/* 【核心】固定高度，保证两行空间 */
+/* 【核心】固定高度，容纳两行 + 间距即可，去掉多余留白 */
 .newsListWrapper {
   position: relative;
-  height: 70px; /* 可根据字体大小微调，容纳两行 + gap */
+  height: 58px; /* 【修改】从 70px 压缩到 58px，贴合两行文字的高度 */
   overflow: hidden;
+  margin-top: 0.5rem; /* 与上方标签拉开一点点距离 */
 }
 
+/* 如果你的新闻列表行间距需要调整 */
 .newsList {
   list-style: none;
   padding: 0;
@@ -280,7 +330,6 @@ html[data-theme='dark'] {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  /* 列表本身不限高，由 wrapper 裁切 */
 }
 
 .newsItem {
@@ -316,7 +365,7 @@ html[data-theme='dark'] {
 
 .newsDate {
   color: var(--hero-stat-label);
-  font-family: 'Courier New', monospace;
+  font-family: var(--ifm-font-family-base); /* 改用全局自定义字体 */
 }
 
 
@@ -366,6 +415,22 @@ html[data-theme='dark'] {
   font-weight: 500;
 }
 
+
+
+/* 打字机逐字淡入淡出 */
+.char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.charVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
 @media screen and (max-width: 768px) {
   .launchTitle {
     font-size: 3.5rem;
@@ -374,6 +439,24 @@ html[data-theme='dark'] {
     font-size: 1rem;
   }
 }
+
+
+
+/* 深色模式下的标题适配 */
+html[data-theme='dark'] .mainTitle {
+  /* 在深色背景下，换成亮一点的孔雀蓝绿，并保持 85% 透明度 */
+  color: rgba(57, 173, 181, 0.85); 
+  -webkit-text-stroke: 1.5px rgba(57, 173, 181, 0.85);
+  
+  /* 阴影变深，保证在暗色背景上的剥离感 */
+  text-shadow: 
+    0 4px 0 rgba(0, 0, 0, 0.4), 
+    0 8px 16px rgba(57, 173, 181, 0.25); 
+}
+
+
+
+
 /* --- 7. 移动端适配 --- */
 @media screen and (max-width: 996px) {
   .heroContainer {

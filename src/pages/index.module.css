@@ -133,11 +133,8 @@ html[data-theme='dark'] {
   letter-spacing: 0.05em;
   
   /* 【核心1】深蓝绿色 + 透明度 (0.85 约为 85% 不透明度) */
-  color: rgba(13, 71, 77, 0.85); 
-  
-  /* 【核心2】描边颜色也要保持一致，以保证加粗效果 */
-  -webkit-text-stroke: 1.5px rgba(13, 71, 77, 0.85); 
-  
+  color: rgba(13, 71, 77); 
+  -webkit-text-stroke: 1.5px rgba(13, 71, 77, 0.85);
   /* 【核心3】阴影颜色也要调成同色系，避免出现黑灰色脏边 */
   text-shadow: 
     0 4px 0 rgba(8, 49, 52, 0.3), 
@@ -172,7 +169,7 @@ html[data-theme='dark'] {
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   font-weight: 700;
-  padding: 0.8rem 1.5rem;
+  padding: 0.8rem 3.5rem;
   border-radius: 8px;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -187,7 +184,7 @@ html[data-theme='dark'] {
   background-color: var(--btn-primary-hover);
   color: var(--btn-primary-text);
   text-decoration: none;
-  transform: translateY(-2px);
+  transform: translateY(0px);
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
@@ -421,7 +418,7 @@ html[data-theme='dark'] {
 .char {
   display: inline-block;
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateY(-5px);
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
@@ -445,13 +442,13 @@ html[data-theme='dark'] {
 /* 深色模式下的标题适配 */
 html[data-theme='dark'] .mainTitle {
   /* 在深色背景下，换成亮一点的孔雀蓝绿，并保持 85% 透明度 */
-  color: rgba(57, 173, 181, 0.85); 
+  color: rgba(57, 173, 181); 
   -webkit-text-stroke: 1.5px rgba(57, 173, 181, 0.85);
   
   /* 阴影变深，保证在暗色背景上的剥离感 */
   text-shadow: 
-    0 4px 0 rgba(0, 0, 0, 0.4), 
-    0 8px 16px rgba(57, 173, 181, 0.25); 
+    0 4px 0 rgba(210, 198, 198, 0.4), 
+    0 8px 16px rgba(246, 246, 246, 0); 
 }
 
 
@@ -486,6 +483,7 @@ html[data-theme='dark'] .mainTitle {
   .subText {
     text-align: center;
     margin-bottom: 2rem;
+    min-height: calc(2.3rem * 1.6 * 2);
   }
 
   .buttonGroup {

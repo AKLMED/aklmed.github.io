@@ -241,9 +241,9 @@ function HomepageHeader() {
                 '长期不删档测试中',
                 '在这里，每一块方块都有故事',
               ]}
-              typeSpeed={110}
+              typeSpeed={90}
               deleteSpeed={50}
-              pauseTime={1500}
+              pauseTime={3500}
             />
           </p>
 
@@ -280,8 +280,8 @@ export default function Home() {
   const [showLaunch, setShowLaunch] = useState(true);
 
   return (
-    /* 注意这里：加上 className="has-hero" */
-    <div className="has-hero">
+    /* 把 has-hero 改为 homepage-hero */
+    <div className="homepage-hero">
       <Layout title={`${siteConfig.title}`} description="Server Home">
         <AnimatePresence>
           {showLaunch && <LaunchScreen onFinish={() => setShowLaunch(false)} />}

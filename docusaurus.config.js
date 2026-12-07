@@ -22,6 +22,7 @@ const config = {
   //客户端模块挂载（如果需要动态导航栏等）
   clientModules: [
     './src/clientModules/scrollNavbar.js',
+    './src/clientModules/loadingScreen.js', // 【新增】
   ],
 
   presets: [
@@ -62,6 +63,11 @@ const config = {
       image: 'img/docusaurus-social-card.jpg',
       colorMode: {
         respectPrefersColorScheme: true,
+      },
+      colorMode: {
+        defaultMode: 'dark',
+        disableSwitch: true,
+        respectPrefersColorScheme: false,
       },
       lastUpdate: {
         format: 'YYYY-MM-DD HH:mm:ss',

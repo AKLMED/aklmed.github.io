@@ -77,6 +77,7 @@ function NewsCard() {
     <div className={styles.newsCard}>
       <div className={styles.newsTabs}>
         {tabsConfig.tabs.map((tab) => (
+          
           <button
             key={tab}
             className={clsx(styles.newsTab, activeTab === tab && styles.newsTabActive)}
@@ -124,6 +125,7 @@ function NewsCard() {
               transition={{ duration: 0.25, ease: 'easeInOut' }}
             >
               空空如也 :(
+<img src="/img/一个绝对不存在的图片.png" alt="test" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -139,7 +141,6 @@ function TypewriterText({
   deleteSpeed = 50, 
   pauseTime = 1500 
 }) {
-  // 记录当前句子已经“显示”了多少个字符
   const [visibleCount, setVisibleCount] = useState(0);
   const [textIndex, setTextIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -150,14 +151,11 @@ function TypewriterText({
     let timer;
 
     if (!isDeleting && visibleCount === currentText.length) {
-      // 打完了，停顿后开始删除
       timer = setTimeout(() => setIsDeleting(true), pauseTime);
     } else if (isDeleting && visibleCount === 0) {
-      // 删完了，切下一句
       setIsDeleting(false);
       setTextIndex((prev) => (prev + 1) % texts.length);
     } else {
-      // 逐字增加/减少
       timer = setTimeout(() => {
         setVisibleCount((prev) => 
           isDeleting ? Math.max(0, prev - 1) : Math.min(currentText.length, prev + 1)
@@ -190,7 +188,7 @@ function LaunchScreen({ onFinish }) {
   useEffect(() => {
     const timer = setTimeout(() => {
       onFinish();
-    }, 2000);
+    }, 2500);
     return () => clearTimeout(timer);
   }, [onFinish]);
 
@@ -259,7 +257,7 @@ function HomepageHeader() {
             </Link>
           </div>
 
-          {/* 【修改点】把 ServerStats 放到 NewsCard 上方 */}
+          {/* 把 ServerStats 放到 NewsCard 上方 */}
           <ServerStats />
           
           <div style={{ marginTop: '2rem', width: '100%' }}>
@@ -280,7 +278,6 @@ export default function Home() {
   const [showLaunch, setShowLaunch] = useState(true);
 
   return (
-    /* 把 has-hero 改为 homepage-hero */
     <div className="homepage-hero">
       <Layout title={`${siteConfig.title}`} description="Server Home">
         <AnimatePresence>

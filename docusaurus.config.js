@@ -23,6 +23,8 @@ const config = {
   clientModules: [
     './src/clientModules/scrollNavbar.js',
     './src/clientModules/loadingScreen.js', // 【新增】
+    './src/clientModules/pageLoadingToast.js', // 【新增】
+    './src/clientModules/headRightBtn.js', // 【新增】动态注入按钮的模块
   ],
 
   presets: [
@@ -90,29 +92,20 @@ const config = {
       // === 导航栏配置 ===
       navbar: {
         hideOnScroll: false,
-        title: '源夕之境 - 苍岚屿',
-        /* logo: {
-          alt: 'Logo',
-          src: 'img/logo-2.png',
-        }, */
+        title: '苍岚屿',
         items: [
-          /* 把所有的 position: 'right' 换成 position: 'left' */
           { type: 'search', position: 'right' },
           { type: 'doc', docId: 'start', position: 'left', label: '快速开始' },
           { type: 'doc', docId: '/category/玩法百科', position: 'left', label: '玩法百科' },
           { type: 'doc', docId: '/category/常见疑问解答', position: 'left', label: '常见问题' },
           { href: 'https://qm.qq.com/q/aV2iasu7Cw', label: 'QQ群', position: 'left', className: 'navbar-qq-link' },
           {
-            href: 'https://afdian.com/a/geyino', // 替换成实际的跳转链接
-            position: 'right',
+            href: 'https://afdian.com/a/geyino', // 替换成你真实的链接
+            position: 'right', // 放右边
             className: 'navbar-custom-image-btn',
-            html: `
-              <div class="custom-btn-inner">
-                <span class="btn-text-top">可以赞助</span>
-                <span class="btn-text-bottom">一杯咖啡吗？</span>
-              </div>
-            `,
-          }
+            // 【核心】不要用 div，只用 span 包裹文字，防止手机端渲染崩坏
+            html: '<span class="custom-btn-inner"><span class="btn-text-top">可以赞助</span><span class="btn-text-bottom">一杯咖啡嘛？</span></span>',
+          },
         ],
       },
 
